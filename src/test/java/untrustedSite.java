@@ -4,6 +4,7 @@
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxProfile;
 import org.openqa.selenium.ie.InternetExplorerDriver;
@@ -22,12 +23,10 @@ public class untrustedSite {
 		
 	//	DesiredCapabilities cap = DesiredCapabilities.internetExplorer();
 		//cap.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
-		WebDriver drv = new ChromeDriver();
-
-		FirefoxProfile pf = new FirefoxProfile();
-		
-		
-		pf.setAcceptUntrustedCertificates(true);
+		// Selenium 4: accept untrusted / self-signed certificates via browser options
+		ChromeOptions options = new ChromeOptions();
+		options.setAcceptInsecureCerts(true);
+		WebDriver drv = new ChromeDriver(options);
 				
 
 		drv.get("https://cacert.org/");

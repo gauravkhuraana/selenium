@@ -1,8 +1,8 @@
 
 
+import java.time.Duration;
 import java.io.IOException;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 
 import org.openqa.selenium.WebDriver;
@@ -31,7 +31,7 @@ public class javascripr {
 			//JavaScriptError.addExtension(pf);
 			WebDriver drv = new ChromeDriver();
 
-			drv.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+			drv.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
 
 			//String url = "http://seleniumpractise.blogspot.in/2016/08/how-to-handle-calendar-in-selenium.html";
 			//drv.get(url);

@@ -1,9 +1,9 @@
 
+import java.time.Duration;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import java.util.concurrent.TimeUnit;
 import org.openqa.selenium.By;
 public class gmailLogin{
     public static void main(String[] args) {
@@ -12,7 +12,7 @@ public class gmailLogin{
         //WebDriver driver = new FirefoxDriver();
         WebDriver driver = new FirefoxDriver();
         //implicit wait
-        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         //URL launch
         driver.get("https://accounts.google.com/signin");
         //identify email

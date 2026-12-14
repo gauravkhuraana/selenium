@@ -1,4 +1,5 @@
 
+import java.time.Duration;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -8,7 +9,6 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 public class graphHandling {
 
@@ -22,7 +22,7 @@ public class graphHandling {
         String baseurl = "https://www.google.com/";
 
         driver.get(baseurl);
-        driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.manage().window().maximize();
 
         driver.findElement(By.xpath("//input[@title='Search']")).sendKeys("Covid cases in India");

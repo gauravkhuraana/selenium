@@ -16,7 +16,9 @@ public class attributes {
 		//System.setProperty("webdriver.chrome.driver", "D:\\software\\chromedriver_win32\\chromedriver.exe");
 		//WebDriver drv = new ChromeDriver();
 		
-		System.setProperty("webdriver.gecko.driver", "D:\\software\\geckodriver-v0.16.1-win64\\geckodriver.exe");
+		// Selenium Manager (4.6+) downloads the right driver automatically; no path needed
+		
+		//System.setProperty("webdriver.gecko.driver", "D:\\software\\geckodriver-v0.16.1-win64\\geckodriver.exe");
 				WebDriver drv = new FirefoxDriver();
 				
 		

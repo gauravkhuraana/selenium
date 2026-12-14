@@ -1,6 +1,6 @@
 
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 	import org.openqa.selenium.By;
 	import org.openqa.selenium.WebDriver;
@@ -20,7 +20,7 @@ public class unexpectedAlertSametoSame {
 			WebDriver driver = new ChromeDriver();
 	//  driver =new FirefoxDriver();     
 	  driver.manage().window().maximize();
-	  driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+	  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
 	  driver.get("http://only-testing-blog.blogspot.in/2014/06/alert_6.html");
 	 }
 
