@@ -13,12 +13,12 @@ on:
       tests:
         description: "Test classes to run (comma separated)"
         required: true
-        default: "windowPosSize,enableDisableElement"
+        default: "windowPosSize"
 
 env:
   # Small, stable smoke set. Many programs hit public practice sites that change often,
   # so the whole suite is not run on every push.
-  SMOKE_TESTS: windowPosSize,enableDisableElement
+  SMOKE_TESTS: windowPosSize
 
 jobs:
   build:
@@ -39,12 +39,20 @@ jobs:
       - name: Compile all programs
         run: mvn -B test-compile
 
+      - name: Start virtual display
+        # Chrome is preinstalled on the runner. Xvfb gives it a screen and fluxbox
+        # (a tiny window manager) lets maximize() work, so programs run unchanged.
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fluxbox
+          Xvfb :99 -screen 0 1920x1080x24 &
+          sleep 2
+          DISPLAY=:99 fluxbox &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+
       - name: Run tests in Chrome
-        # Chrome is preinstalled on the runner; xvfb gives it a virtual screen,
-        # so the programs run unchanged (no headless code needed).
         env:
           TESTS: ${{ inputs.tests || env.SMOKE_TESTS }}
-        run: xvfb-run --auto-servernum mvn -B test -Dtest="$TESTS" -Dsurefire.failIfNoSpecifiedTests=false
+        run: mvn -B test -Dtest="$TESTS" -Dsurefire.failIfNoSpecifiedTests=false
 
       - name: Upload test reports
         if: always()

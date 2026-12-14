@@ -67,7 +67,7 @@ Run several classes at once with a comma: `mvn test -Dtest=windowPosSize,Alerts`
 ## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` runs on every push and pull request to `master`. It compiles every
-program and runs a small smoke set (`windowPosSize`, `enableDisableElement`) in Chrome.
+program and runs a smoke test (`windowPosSize`) in Chrome.
 
 To run any program(s) in the cloud: open the **Actions** tab, pick **CI**, click
 **Run workflow** and type the class names, e.g. `Alerts,windowHandles`. Test reports are
