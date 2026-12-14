@@ -1,5 +1,5 @@
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 
 import org.openqa.selenium.By;
@@ -31,7 +31,7 @@ public class download {
 		
 		WebElement dnl = drv.findElement(By.xpath("//span[text()='Download Latest Version']"));
 		dnl.click();
-		drv.manage().timeouts().implicitlyWait(5,TimeUnit.SECONDS);
+		drv.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
 	//	drv.quit();
 		}
 		catch(Exception e)

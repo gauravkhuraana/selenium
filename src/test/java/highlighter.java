@@ -12,7 +12,9 @@ public class highlighter {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 
-		System.setProperty("webdriver.gecko.driver", "D:\\software\\geckodriver-v0.11.1-win64\\geckodriver.exe");
+		// Selenium Manager (4.6+) downloads the right driver automatically; no path needed
+
+		//System.setProperty("webdriver.gecko.driver", "D:\\software\\geckodriver-v0.11.1-win64\\geckodriver.exe");
 		
 		WebDriver drv = new FirefoxDriver();
 		

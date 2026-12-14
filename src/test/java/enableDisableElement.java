@@ -1,6 +1,6 @@
 
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -19,7 +19,7 @@ public class enableDisableElement {
 
 		drv = new ChromeDriver();
 		drv.get("http://only-testing-blog.blogspot.in/2013/11/new-test.html");
-		drv.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+		drv.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
 	     JavascriptExecutor js = (JavascriptExecutor)drv;
 	     
 

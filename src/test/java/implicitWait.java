@@ -1,6 +1,6 @@
 
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -17,7 +17,7 @@ public class implicitWait {
 		WebDriver drv = new ChromeDriver();
 		drv.get("http:\\www.google.com");
 		drv.manage().window().maximize();
-		//drv.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		//drv.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 		drv.findElement(By.name("example"));
 		
 		

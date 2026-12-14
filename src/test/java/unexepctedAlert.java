@@ -2,7 +2,6 @@
 
 import java.time.Duration;
 import java.util.NoSuchElementException;
-import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
@@ -33,7 +32,7 @@ public class unexepctedAlert {
 	
 		WebDriver drv = new ChromeDriver();
     	drv.manage().window().maximize();
-    	drv.manage().timeouts().implicitlyWait(6, TimeUnit.SECONDS);
+    	drv.manage().timeouts().implicitlyWait(Duration.ofSeconds(6));
     	drv.get("http://only-testing-blog.blogspot.in/2014/06/alert_6.html");
     	
     	
@@ -42,7 +41,7 @@ public class unexepctedAlert {
     	try
     	{
     		WebDriverWait wait=new WebDriverWait(drv, Duration.ofSeconds(20));
-    		//FluentWait fwt = new FluentWait(drv).withTimeout(30, TimeUnit.SECONDS).pollingEvery(5, TimeUnit.SECONDS).ignoring(NoSuchElementException.class);
+    		//FluentWait fwt = new FluentWait(drv).withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofSeconds(5)).ignoring(NoSuchElementException.class);
     		
     		//Alert alrt=(Alert)fwt.until(ExpectedConditions.alertIsPresent());
     		//alrt.accept();

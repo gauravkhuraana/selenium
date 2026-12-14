@@ -1,6 +1,6 @@
 
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 
 import org.openqa.selenium.By;
@@ -34,7 +34,7 @@ public class zoomInZoomOut {
 		drv.get("http://www.google.com");
 		drv.manage().window().maximize();
 		
-		drv.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+		drv.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
 	}
 	
 	@Test

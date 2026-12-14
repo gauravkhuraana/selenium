@@ -1,5 +1,5 @@
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
@@ -30,7 +30,7 @@ public class Alerts {
 
 		//drv = new FirefoxDriver();
 		drv.get("http://only-testing-blog.blogspot.in/2014/01/textbox.html");
-		drv.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
+		drv.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
 	}
 	
 	@Test
