@@ -1,0 +1,56 @@
+name: CI
+
+# Runs on every push/PR to master.
+# You can also run any program(s) on demand: Actions tab -> CI -> "Run workflow",
+# then type the class names, e.g. Alerts,windowHandles
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: "Test classes to run (comma separated)"
+        required: true
+        default: "windowPosSize,enableDisableElement"
+
+env:
+  # Small, stable smoke set. Many programs hit public practice sites that change often,
+  # so the whole suite is not run on every push.
+  SMOKE_TESTS: windowPosSize,enableDisableElement
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Compile all programs
+        run: mvn -B test-compile
+
+      - name: Run tests in Chrome
+        # Chrome is preinstalled on the runner; xvfb gives it a virtual screen,
+        # so the programs run unchanged (no headless code needed).
+        env:
+          TESTS: ${{ inputs.tests || env.SMOKE_TESTS }}
+        run: xvfb-run --auto-servernum mvn -B test -Dtest="$TESTS" -Dsurefire.failIfNoSpecifiedTests=false
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            target/surefire-reports/
+          if-no-files-found: ignore

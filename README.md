@@ -1,5 +1,7 @@
 # Selenium Practice Programs (Java)
 
+[![CI](https://github.com/gauravkhuraana/selenium/actions/workflows/ci.yml/badge.svg)](https://github.com/gauravkhuraana/selenium/actions/workflows/ci.yml)
+
 A collection of small, independent Selenium WebDriver programs in Java. Each file under
 `src/test/java/` shows one concept (alerts, waits, frames, windows, drag and drop, screenshots,
 Excel data, Selenium Grid and so on) and can be run on its own.
@@ -61,6 +63,17 @@ Run several classes at once with a comma: `mvn test -Dtest=windowPosSize,Alerts`
 | Selenium Grid / Docker | `seleniumGrid`, `RunTestInDockerViaSelenium`, `grid` |
 | Small end-to-end flows | `testAnApp` (OrangeHRM demo), `trackorders` (Flipkart), `gmailLogin` |
 | Plain Java practice | `helloJava`, `reverseAString`, `RemoveDuplicates`, `numberSplit`, `javacount`, `dateTime` |
+
+## CI (GitHub Actions)
+
+`.github/workflows/ci.yml` runs on every push and pull request to `master`. It compiles every
+program and runs a small smoke set (`windowPosSize`, `enableDisableElement`) in Chrome.
+
+To run any program(s) in the cloud: open the **Actions** tab, pick **CI**, click
+**Run workflow** and type the class names, e.g. `Alerts,windowHandles`. Test reports are
+attached to each run as the `test-reports` artifact.
+
+`azure-pipelines.yml` is kept for Azure DevOps.
 
 ## Selenium Grid with Docker
 
